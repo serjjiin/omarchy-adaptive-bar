@@ -14,5 +14,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: node tests/policy.cjs
+      - run: node tests/centering.cjs
       - run: node tests/resources.cjs
       - run: python3 -m unittest discover -s tests -p 'test_*.py'

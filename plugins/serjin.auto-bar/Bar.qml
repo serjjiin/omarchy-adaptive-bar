@@ -152,6 +152,10 @@ Native.Bar {
                     barPanel: control.panel
                     active: control.workspacePeekShown
                 }
+                CenterAlignment {
+                    barHost: automaticBar
+                    barPanel: control.panel
+                }
                 Binding { target: control.panel; property: "exclusionMode"; value: ExclusionMode.Ignore }
                 Binding { target: control.panel; property: "exclusiveZone"; value: 0 }
                 Component.onDestruction: {

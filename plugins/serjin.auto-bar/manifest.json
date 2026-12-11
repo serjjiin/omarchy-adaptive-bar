@@ -4,8 +4,14 @@
   "name": "Barra nativa automática",
   "description": "Barra original do Omarchy com ocultação contextual e revelação pela borda.",
   "author": "serjin",
-  "version": "1.0.0",
-  "kinds": ["bar"],
-  "entryPoints": {"bar": "Bar.qml"},
-  "omarchy": {"clonedFrom": "omarchy.bar"}
+  "version": "1.1.0",
+  "kinds": [
+    "bar"
+  ],
+  "entryPoints": {
+    "bar": "Bar.qml"
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.bar"
+  }
 }

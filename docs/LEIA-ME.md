@@ -14,6 +14,8 @@ Uma personalização da barra nativa para aproveitar telas pequenas: três ilhas
 
 Não reserva espaço na tela e não redimensiona janelas ao aparecer. Os menus, painéis, atalhos e widgets continuam sendo os do Omarchy. O fundo das ilhas é sólido e segue o tema.
 
+A ilha central se centraliza como um conjunto, incluindo os módulos arrastados para antes ou depois do relógio. Ao soltar, ajusta sua posição com animação de 180 ms. Durante o arrastar, o alvo permanece estável. A preferência do sistema por animações desativadas é respeitada. As ilhas laterais continuam alinhadas às bordas.
+
 ## Instalar e voltar atrás
 
 Compatibilidade testada: **Omarchy 4.6.1**, instalado em `/usr/share/omarchy`. Use o usuário da sessão gráfica, sem sudo:

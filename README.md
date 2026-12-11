@@ -18,6 +18,8 @@ Three compact islands, contextual auto-hide, a workspace peek and optional syste
 
 The bar **never reserves screen space**. Revealing it does not resize windows. Islands have solid theme backgrounds and rounded corners; gaps remain transparent. The native menu, widget order, gestures, tooltips and panels stay in place.
 
+The entire middle island centers as one group, including widgets dropped before or after the clock. After a native drag ends, it settles with a short 180 ms animation. Centering pauses during dragging and respects the desktop's disabled-animation setting. Side islands retain their native edge alignment.
+
 The optional resources widget shows **RAM used, CPU usage and CPU temperature**, with stable widths, details on hover and a click-through to `btop`.
 
 ![Compact resources widget](assets/resources.png)
@@ -78,6 +80,7 @@ Snapshots live under `${XDG_STATE_HOME:-$HOME/.local/state}/omarchy-adaptive-bar
 
 ```bash
 node tests/policy.cjs
+node tests/centering.cjs
 node tests/resources.cjs
 python3 -m unittest discover -s tests -p 'test_*.py'
 omarchy plugin validate plugins/serjin.auto-bar

@@ -4,6 +4,7 @@ Unit tests run without a desktop:
 
 ```bash
 node tests/policy.cjs
+node tests/centering.cjs
 node tests/resources.cjs
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
@@ -25,5 +26,6 @@ Before live QA, use the installer's snapshot. Then verify:
 11. Metrics: compare RAM with `/proc/meminfo`, CPU counter deltas with `/proc/stat`, and temperature with the selected hwmon file. Values must refresh, not remain frozen after the initial read.
 12. Metrics widths must remain stable; hover details must be readable in pt-BR and English, and clicking must open `btop`.
 13. Finish with `hyprctl reload` and `hyprctl configerrors`. Inspect current shell logs for plugin errors.
+14. Drag a module between the side and center subregions. The middle island's full bounds must settle around the screen midpoint, even when `centerBegin` and `centerEnd` have different widths. The drop target must stay stable during dragging. Recheck clock and Wi-Fi clicks after the move.
 
 External monitors, vertical bars, rotated screens and future Omarchy versions need their own real-device QA before claiming support.
