@@ -4,6 +4,44 @@ Three compact islands, contextual auto-hide, a workspace peek and optional syste
 
 **[Documentação em português](docs/LEIA-ME.md)** · [Architecture and compatibility](docs/ARCHITECTURE.md)
 
+## Install in your Omarchy desktop
+
+**Tested on Omarchy 4.6.1.** Open a terminal in your desktop session and copy this block. Run as your normal user, **without sudo**:
+
+```bash
+git clone https://github.com/serjjiin/omarchy-adaptive-bar.git
+cd omarchy-adaptive-bar
+./install.sh
+```
+
+The bar appears immediately; no logout or reboot is required. A backup is created automatically before changes. You can keep dragging modules to arrange them; updates preserve their positions.
+
+Want to check your installation first? Run `./install.sh --check`. It checks requirements, the native bar API, your session and configuration without changing files or reloading Hyprland. Missing dependencies come with the command to install them; the installer never runs sudo itself.
+
+### Everyday commands
+
+| Goal | Command |
+|---|---|
+| Install or apply a downloaded update | `./install.sh` |
+| Install only the bar | `./install.sh --without-metrics` |
+| Check requirements without changes | `./install.sh --check` |
+| Undo the most recent installation/change | `./install.sh --restore` |
+| Remove this project's plugins, keeping other widget edits | `./install.sh --uninstall` |
+| List saved snapshots | `./install.sh --list-backups` |
+
+`--without-metrics` retains an existing metrics widget. `--restore` restores the saved layout and plugin files, replacing later edits in those files; it first saves the current state too. `--uninstall` removes only this project's integration, preserving the current order and settings of unrelated widgets. It returns to the native bar only if this project's bar is still selected.
+
+### Update later
+
+Inside the cloned directory:
+
+```bash
+git pull --ff-only
+./install.sh
+```
+
+If Git reports local edits or a conflict, keep those edits and follow [troubleshooting](docs/TROUBLESHOOTING.md); do not reset your files just to update.
+
 ## Behavior
 
 | Desktop state | What appears |
@@ -31,25 +69,9 @@ The optional resources widget shows **RAM used, CPU usage and CPU temperature**,
 - The bar inherits native QML and uses internal surface/slot APIs. Future Omarchy updates can require adapting this plugin. This is an independent project, not an official Omarchy component.
 - The 1920×1080 internal display at scale 1.25 has been tested interactively. External-monitor coordinates have unit coverage; physical HDMI and rotated/vertical bars have not been certified.
 
-## Install
+## What installation changes
 
-Run from your desktop session, **without sudo**. Read the installer before running it.
-
-```bash
-git clone https://github.com/serjjiin/omarchy-adaptive-bar.git
-cd omarchy-adaptive-bar
-./install.sh
-```
-
-Only the two project plugins, the selected bar and the resources layout entry are installed. The rest of your widgets and personal configuration are retained. The native glassy-bar toggle is disabled because islands use opaque fills. A timestamped snapshot of affected files is printed before any change. The installer reloads Hyprland and checks `configerrors`; installation failures trigger restoration.
-
-To omit metrics:
-
-```bash
-./install.sh --without-metrics
-```
-
-This does not uninstall an already installed metrics widget. You can also place it manually with Omarchy's bar editor.
+The installer copies only the two project plugins, selects the adaptive bar, uses opaque island fills and adds the optional resources widget only if it is not already placed somewhere. The rest of your widgets and personal configuration are retained. The native glassy-bar toggle is disabled because islands use opaque fills. A timestamped snapshot of affected files is printed before changes. Installation failures or Ctrl+C trigger restoration. Hyprland is reloaded and `configerrors` is checked after changes.
 
 ## Restore or disable
 
@@ -62,10 +84,12 @@ omarchy bar reset
 Restore the exact affected files saved by an installation (also snapshots the current state first):
 
 ```bash
-python3 scripts/manage.py restore --backup /path/printed/by/the/installer
+./install.sh --restore --backup /path/printed/by/the/installer
 ```
 
 Snapshots live under `${XDG_STATE_HOME:-$HOME/.local/state}/omarchy-adaptive-bar/backups`. Full restoration also restores the saved widget layout, so changes made after that snapshot are replaced.
+
+See [troubleshooting](docs/TROUBLESHOOTING.md) for missing commands, sessions, symlink-based dotfiles, update conflicts and recovery.
 
 ## Metrics UX and sampling
 

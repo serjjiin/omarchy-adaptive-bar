@@ -2,6 +2,42 @@
 
 Uma personalização da barra nativa para aproveitar telas pequenas: três ilhas arredondadas, ocultação automática, ilha temporária das áreas e indicadores compactos de RAM, CPU e temperatura.
 
+## Instalar
+
+Testado no **Omarchy 4.6.1**. Abra um terminal na sua sessão gráfica e copie este bloco, **sem sudo**:
+
+```bash
+git clone https://github.com/serjjiin/omarchy-adaptive-bar.git
+cd omarchy-adaptive-bar
+./install.sh
+```
+
+A barra aparece na hora. Não precisa sair da sessão nem reiniciar o computador. O instalador salva os arquivos afetados antes de alterar qualquer coisa e mostra onde ficou o backup.
+
+Quer conferir os requisitos antes? Use `./install.sh --check`: não altera arquivos nem recarrega o Hyprland. Se faltar uma dependência, mostra o comando pronto para instalar. O instalador não executa sudo.
+
+| O que fazer | Comando |
+|---|---|
+| Instalar ou aplicar uma atualização baixada | `./install.sh` |
+| Instalar somente a barra | `./install.sh --without-metrics` |
+| Conferir sem alterar nada | `./install.sh --check` |
+| Desfazer a última alteração | `./install.sh --restore` |
+| Desinstalar o projeto mantendo os outros widgets | `./install.sh --uninstall` |
+| Ver os backups disponíveis | `./install.sh --list-backups` |
+
+A opção sem métricas mantém um indicador que já estava instalado. Reinstalar preserva a posição dos módulos que você arrastou, inclusive os indicadores.
+
+## Atualizar
+
+Dentro da pasta do projeto:
+
+```bash
+git pull --ff-only
+./install.sh
+```
+
+Se você editou o código local e o Git avisar de conflito, preserve suas alterações. Veja [solução de problemas](TROUBLESHOOTING.md).
+
 ## Como funciona
 
 - **Área vazia ou janelas flutuantes pequenas:** as três ilhas ficam visíveis.
@@ -16,17 +52,9 @@ Não reserva espaço na tela e não redimensiona janelas ao aparecer. Os menus, 
 
 A ilha central se centraliza como um conjunto, incluindo os módulos arrastados para antes ou depois do relógio. Ao soltar, ajusta sua posição com animação de 180 ms. Durante o arrastar, o alvo permanece estável. A preferência do sistema por animações desativadas é respeitada. As ilhas laterais continuam alinhadas às bordas.
 
-## Instalar e voltar atrás
+## Voltar atrás
 
-Compatibilidade testada: **Omarchy 4.6.1**, instalado em `/usr/share/omarchy`. Use o usuário da sessão gráfica, sem sudo:
-
-```bash
-git clone https://github.com/serjjiin/omarchy-adaptive-bar.git
-cd omarchy-adaptive-bar
-./install.sh
-```
-
-O instalador salva os arquivos afetados antes de alterar qualquer coisa. O caminho do backup aparece no terminal. Para instalar só a barra, use `./install.sh --without-metrics`.
+`./install.sh --restore` restaura o backup mais recente dos arquivos afetados. Isso substitui a configuração dos widgets pela versão salva, mas cria outro backup do estado atual antes. `./install.sh --uninstall` remove só os plugins deste projeto, preservando as mudanças que você fez nos demais widgets. A barra nativa volta a ser selecionada se a barra adaptativa ainda estiver em uso.
 
 Para apenas desativar a barra adaptativa:
 
@@ -37,7 +65,7 @@ omarchy bar reset
 Para restaurar o estado exato guardado pelo instalador:
 
 ```bash
-python3 scripts/manage.py restore --backup /caminho/mostrado/pelo/instalador
+./install.sh --restore --backup /caminho/mostrado/pelo/instalador
 ```
 
 A restauração salva o estado atual antes e substitui a configuração dos widgets pela versão do backup. Não instala pacotes nem altera driver, kernel ou hardware.
