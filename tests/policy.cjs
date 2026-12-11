@@ -1,0 +1,37 @@
+const fs = require('fs');
+const vm = require('vm');
+const path = require('path');
+const assert = require('assert/strict');
+const api = {};
+vm.createContext(api);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../plugins/serjin.auto-bar/Policy.js'), 'utf8'), api);
+const screen = {width: 1536, height: 864};
+const monitor = {id: 0, activeWorkspace: {id: 1}, lastIpcObject: {x: 0, y: 0}};
+const client = (extra = {}) => ({workspace: {id: 1}, lastIpcObject: {monitor: 0, at: [10, 10], size: [1516, 844], ...extra}});
+const classify = clients => api.classify(monitor, screen, clients);
+assert.equal(classify([]).visible, true);
+assert.equal(classify([client()]).kind, 'covered');
+assert.equal(classify([client({floating: true, at: [300, 180], size: [700, 400]})]).visible, true);
+assert.equal(classify([client({floating: true})]).visible, false);
+assert.equal(classify([client({size: [750, 844]}), client({at: [775, 10], size: [750, 844]})]).visible, false);
+assert.equal(classify([client({hidden: true})]).count, 0);
+assert.equal(classify([client({monitor: 1, fullscreen: 2})]).visible, true);
+assert.equal(classify([{workspace: {id: 2}, lastIpcObject: {monitor: 0}}]).count, 0);
+assert.equal(classify([{workspace: {id: 2}, lastIpcObject: {monitor: 0, pinned: true, floating: true, size: [100, 100]}}]).count, 1);
+assert.equal(classify([client({fullscreen: 2})]).kind, 'fullscreen');
+assert.equal(classify([client({fullscreen: 1})]).kind, 'covered');
+const external = {id: 1, activeWorkspace: {id: 11}, lastIpcObject: {x: 1536, y: -200}};
+assert.equal(api.classify(external, {width: 1920, height: 1080}, [
+    {workspace: {id: 11}, lastIpcObject: {monitor: 1, at: [1546, -190], size: [1900, 1060]}}
+]).kind, 'covered');
+assert.equal(api.pointerInBar(monitor, screen, 'top', 26, 760, 0), true);
+assert.equal(api.pointerInBar(monitor, screen, 'top', 26, 760, 25), true);
+assert.equal(api.pointerInBar(monitor, screen, 'top', 26, 760, 26), false);
+assert.equal(api.pointerInBar(monitor, screen, 'bottom', 26, 760, 863), true);
+assert.equal(api.pointerInBar(monitor, screen, 'left', 26, 0, 100), true);
+assert.equal(api.pointerInBar(monitor, screen, 'right', 26, 1535, 100), true);
+assert.equal(api.pointerInBar(external, {width:1920,height:1080}, 'top', 26, 1600, -200), true);
+assert.equal(api.pointerInBar(monitor, screen, 'top', 26, -1, 0), false);
+assert.equal(api.pointerInBar(monitor, screen, 'top', 26, NaN, 0), false);
+assert.equal(api.pointerInBar(monitor, screen, 'top', 26, '760', 0), false);
+console.log('22 verificações da política e da posição do ponteiro passaram.');

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "serjin.auto-bar",
+  "name": "Barra nativa automática",
+  "description": "Barra original do Omarchy com ocultação contextual e revelação pela borda.",
+  "author": "serjin",
+  "version": "1.0.0",
+  "kinds": ["bar"],
+  "entryPoints": {"bar": "Bar.qml"},
+  "omarchy": {"clonedFrom": "omarchy.bar"}
+}

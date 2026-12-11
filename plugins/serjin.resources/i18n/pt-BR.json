@@ -1,0 +1,8 @@
+{
+  "memory.details": "RAM: %1 / %2 GiB (%3%)\nDisponível: %4 GiB",
+  "cpu.details": "Uso de CPU: %1%\nMédia desde a leitura anterior (normalmente 5 segundos).",
+  "temperature.details": "Temperatura da CPU: %1 °C",
+  "temperature.unavailable": "Sensor de temperatura da CPU indisponível.",
+  "unavailable": "Aguardando uma leitura do sistema.",
+  "inspect": "Clique para abrir o monitor do sistema."
+}

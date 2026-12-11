@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "serjin.resources",
+  "name": "System resources",
+  "version": "1.0.0",
+  "author": "serjin",
+  "description": "Compact RAM, CPU load and CPU temperature indicators.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {"barWidget": "BarWidget.qml"},
+  "barWidget": {
+    "displayName": "System resources",
+    "description": "RAM, CPU and temperature; click to open btop.",
+    "category": "Status",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

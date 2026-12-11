@@ -1,0 +1,32 @@
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const assert = require('node:assert/strict');
+const api = {};
+vm.createContext(api);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../plugins/serjin.resources/metrics/Parse.js'), 'utf8'), api);
+
+const ram = api.memory('MemTotal: 8388608 kB\nMemFree: 100 kB\nMemAvailable: 2097152 kB\nCached: 3000000 kB\n');
+assert.equal(ram.usedGiB, 6);
+assert.equal(ram.availableGiB, 2);
+assert.equal(ram.percent, 75);
+assert.equal(api.memory('MemTotal: 0 kB\nMemAvailable: 0 kB'), null);
+assert.equal(api.memory('MemTotal: 100 kB'), null);
+assert.equal(api.memory('MemTotal: 10 kB\nMemAvailable: 11 kB'), null);
+// Guest counters are already part of user/nice; adding 900 must not affect total.
+const before = api.cpu('cpu 100 0 50 800 50 0 0 0 900 0');
+const after = api.cpu('cpu 120 0 60 860 60 0 0 0 999 0');
+assert.equal(before.total, 1000);
+assert.equal(api.cpuPercent(before, after), 30);
+assert.equal(api.cpuPercent(before, before), null);
+assert.equal(api.cpuPercent(after, before), null);
+assert.equal(api.cpuPercent(null, after), null);
+assert.equal(api.cpu('cpu not-a-number'), null);
+assert.equal(api.temperature('55875\n'), 55.875);
+assert.equal(api.temperature(''), null);
+assert.equal(api.temperature('nan'), null);
+assert.equal(api.temperature('200000'), null);
+assert.equal(api.memory('<img src="https://invalid.example/x">'), null);
+assert.equal(api.cpu('<img src="https://invalid.example/x">'), null);
+assert.equal(api.temperature('<img src="https://invalid.example/x">'), null);
+console.log('19 resource-parser assertions passed.');
